@@ -82,11 +82,39 @@ services:
     container_name: mongo-init-cluster
     networks: [ShowDoMilhao]
     volumes:
-      - ./init-mongo.sh:/init-mongo.sh
-      - ./questions.json:/questions.json
+      - ./init-mongo.sh:/init-mongo.sh:ro
+      - ./questions.json:/questions.json:ro
     depends_on:
+      - mongo-config1
+      - mongo-config2
+      - mongo-config3
+      - mongo-shard1a
+      - mongo-shard1b
+      - mongo-shard1c
+      - mongo-shard2a
+      - mongo-shard2b
+      - mongo-shard2c
       - mongo-router
-    entrypoint: ["/bin/bash", "/init-mongo.sh"]
+    restart: "no"
+    # tr -d '\r' evita erro caso o .sh tenha sido salvo com quebra de linha do Windows (CRLF)
+    entrypoint: ["/bin/bash", "-c", "tr -d '\\r' < /init-mongo.sh > /tmp/init-mongo.sh && bash /tmp/init-mongo.sh"]
+
+  # JOGO (Spring Boot + Tomcat) - sobe só depois que o cluster estiver pronto
+  showdomilhao-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: showdomilhao-app
+    ports:
+      - 8080:8080
+    environment:
+      # Sobrescreve spring.data.mongodb.uri do application.properties (localhost -> mongo-router)
+      SPRING_DATA_MONGODB_URI: "mongodb://admin:admin123@mongo-router:27021/Show_do_Milhao?authSource=admin&authMechanism=SCRAM-SHA-1"
+    depends_on:
+      mongo-init-cluster:
+        condition: service_completed_successfully
+    networks: [ShowDoMilhao]
+    restart: on-failure
 
 networks:
   ShowDoMilhao:

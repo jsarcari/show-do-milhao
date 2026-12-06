@@ -92,7 +92,6 @@ import="showdomilhao.model.Question" import="showdomilhao.model.Answer" import="
                     <div class="text">acertar</div>
                 </div>
             </div>
-            Guests:<%=canGuests%>,Plaques:<%=canPlaques%>,Cards:<%=canCards%>
         </div>
         <div class="container-right">
             <div class="people">

@@ -21,47 +21,66 @@ time, mark, audio, video {
     width: 100vw;
     height: 100vh;
 }
+/* Coluna esquerda: pergunta, alternativas e premiações empilhadas em flex (nada mais é absolute),
+   então o bloco de valores nunca sobrepõe as alternativas, qualquer que seja a altura da tela. */
 .container-left {
     width: 50vw;
     height: 100vh;
     background: linear-gradient(#0A2C4D, #0F4D75);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 10px 0 2vh 0;
+    gap: 2vh;
+    overflow: hidden;
 }
 .question {
-    top: 10px;
+    flex: 0 0 auto;
+    box-sizing: border-box;
     width: 48vw;
-    height: 22vh;
+    min-height: 18vh;
     border-radius: 0px 30px 30px 0px;
     color: #fff;
     font-style: italic;
     font-weight: bold;
     text-transform: uppercase;
-    padding: 10px 10px 10px 50px;
+    padding: 10px 20px 10px 50px;
     background-color: #e20000;
-    position: absolute;
     display: flex;
     align-items: center;
     font-size: 22px;
     text-shadow: 2px 2px 6px #000000;
 }
+.question h1 {
+    font-size: clamp(22px, 4.8vh, 44px);
+    line-height: 1.2;
+}
 .listQuestions {
-    position: absolute;
-    top: 260px;
-    left: 10px;
+    flex: 1 1 0;
+    min-height: 0;
     width: 40vw;
+    margin: 0 0 0 50px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.6vh;
 }
 .question-li {
-    height: 10vh;
+    flex: 0 1 12vh;
+    min-height: 0;
+    box-sizing: border-box;
     border-radius: 18px;
     color: #fff;
     font-style: italic;
     font-weight: bold;
     text-transform: uppercase;
-    padding: 10px 10px 10px 50px;
-    margin-bottom: 14px;
+    padding: 0 10px 0 50px;
     background-color: #e20000;
     display: flex;
     align-items: center;
-    font-size: 28px;
+    font-size: clamp(16px, 3.4vh, 28px);
     text-shadow: 2px 2px 6px #000000;
     gap: 2%;
     cursor: pointer;
@@ -73,7 +92,7 @@ time, mark, audio, video {
     border-radius: 50%;
     background-color: #fff;
     color: blue;
-    font-size: 30px;
+    font-size: clamp(18px, 3.6vh, 30px);
     padding: 2px 10px;
     text-shadow: none;
     font-style: normal;
@@ -165,20 +184,25 @@ time, mark, audio, video {
     padding-left: 4px;
 }
 .premiums {
+    flex: 0 0 auto;
     display: flex;
-    position: absolute;
-    bottom: 30px;
-    gap: 4%;
-    left: 70px;
+    gap: 2%;
+    margin: 0 20px 0 50px;
+}
+.premiums > div {
+    flex: 1 1 0;
+    min-width: 0;
 }
 .premium-value {
     background-color: #ffc509;
     color: #e20000;
     font-weight: bold;
-    font-size: 28px;
-    padding: 12px;
-    width: 180px;
-    height: 40px;
+    font-size: clamp(16px, 3vh, 26px);
+    box-sizing: border-box;
+    padding: 0 8px;
+    width: 100%;
+    height: clamp(40px, 7vh, 64px);
+    white-space: nowrap;
     border-radius: 10px;
     text-align: center;
     display: flex;
@@ -190,10 +214,10 @@ time, mark, audio, video {
     font-style: italic;
     font-weight: bold;
     text-transform: uppercase;
-    font-size: 22px;
+    font-size: clamp(14px, 2.6vh, 22px);
     text-shadow: 2px 2px 6px #000000;
     text-align: center;
-    padding-top: 10px;
+    padding-top: 6px;
 }
 .modal {
     display: none;
@@ -202,8 +226,9 @@ time, mark, audio, video {
     /* Stay in place */
     z-index: 1;
     /* Sit on top */
-    padding-top: 200px;
+    padding-top: 14vh;
     /* Location of the box */
+    box-sizing: border-box; /* padding não pode somar à altura de 100%: senão o botão fica fora da tela */
     left: 0;
     top: 0;
     width: 100%;
@@ -223,16 +248,18 @@ time, mark, audio, video {
 
 .modal-content {
     background: #a4363e;
-    padding: 40px;
+    padding: clamp(16px, 3vh, 40px);
     border-radius: 30px;
-    width: 640px;
+    width: 720px; /* mesma largura total de antes (640 + 2x40 de padding) */
+    max-width: 92vw;
+    box-sizing: border-box;
     margin: 0 auto;
 }
 
 .content-ask, #modal-help {
     font-family: "Skranji", cursive;
     background: radial-gradient(#fffbf3, #ffe19e);
-    padding: 24px;
+    padding: clamp(12px, 2.4vh, 24px);
     box-sizing: border-box;
     border-radius: 20px 18px 20px 18px;
     box-shadow: 0px 0px 0px 6px #5e1e21, 0px 0px 8px 6px #84222b,
@@ -295,14 +322,14 @@ time, mark, audio, video {
 }
 
 .content-ask p {
-    font-size: 56px;
-    padding: 40px;
+    font-size: clamp(24px, 6vh, 56px);
+    padding: clamp(8px, 2.5vh, 40px);
     box-sizing: border-box;
     color: #461417;
 }
 
 .buttons-confirm {
-    margin-top: 40px;
+    margin-top: clamp(16px, 3vh, 40px);
     display: flex;
     justify-content: normal;
     align-items: center;
@@ -311,17 +338,17 @@ time, mark, audio, video {
 }
 
 .buttons-confirm button {
-    padding: 20px;
+    padding: clamp(10px, 2vh, 20px);
     flex: 1;
     border-radius: 20px;
     border: 2px solid #49181e;
     color: #fff;
-    font-size: 32px;
+    font-size: clamp(20px, 3.6vh, 32px);
     text-shadow: 1px 2px 3px #000000;
     cursor: pointer;
 }
 
-#yes-button {
+#yes-button, #yes-correct, #yes-incorrect {
     background: linear-gradient(#ced869, #536d1b);
     box-shadow: 0px 0px 0px 4px #7e1522, 0px 2px 0px 3px #e66565;
 }
